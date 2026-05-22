@@ -291,9 +291,11 @@ public class ValidatorSomeIP implements IFrancaExternalValidator
             // since Franca 0.8.10 is released, this check is unnecessary
             if (!isFrancaVersionGreaterThan(0, 8, 9))
             {
-                if (fastAllInfo.get(typeCollectionName).get(model.getName()).size() > 1)
+                HashMap<String, HashSet<String>> typeCollectionInfo = fastAllInfo.get(typeCollectionName);
+                HashSet<String> modelFiles = (typeCollectionInfo != null) ? typeCollectionInfo.get(model.getName()) : null;
+                if (modelFiles != null && modelFiles.size() > 1)
                 {
-                    for (String s : fastAllInfo.get(typeCollectionName).get(model.getName()))
+                    for (String s : modelFiles)
                     {
                         if (!s.equals(filePath.toString()))
                         {

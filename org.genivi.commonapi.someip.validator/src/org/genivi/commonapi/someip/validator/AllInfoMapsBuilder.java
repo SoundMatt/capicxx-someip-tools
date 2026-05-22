@@ -128,7 +128,9 @@ public class AllInfoMapsBuilder {
     private void buildAllInfo(String path) {
 
         File folder = new File(path);
-        for (File file : folder.listFiles()) {
+        File[] folderContents = folder.listFiles();
+        if (folderContents == null) return;
+        for (File file : folderContents) {
             if (file.isDirectory()) {
                 String directoryName = file.getName();
                 if (!(directoryName.equals("bin") || directoryName.equals(".settings")))
